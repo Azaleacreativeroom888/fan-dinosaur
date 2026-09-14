@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勉強日誌 | きょうりゅうラボ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#008b8b;
+    --teal-deep:#045c5c;
+    --teal-pale:#d7f0ee;
+    --bg:#fef6e4;
+    --yellow:#ffc93c;
+    --orange:#ff8c42;
+    --pink:#ff6f91;
+    --ink:#173636;
+    --max-w:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle, rgba(0,139,139,0.10) 3px, transparent 3.5px) 0 0/28px 28px,
+      var(--bg);
+    color:var(--ink);
+    font-family:'Zen Maru Gothic', sans-serif;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand{
+    font-family:'Mochiy Pop One', sans-serif;
+    color:var(--teal-deep);
+    margin:0;
+    font-weight:400;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+
+  .wrap{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- header ---------- */
+  header{padding:26px 0;}
+  header .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    border:3px solid var(--teal-deep);
+    box-shadow:4px 4px 0 var(--teal-deep);
+  }
+  .brand .dot{
+    width:20px;height:20px;border-radius:50%;
+    background:var(--orange);
+    display:inline-block;
+  }
+  nav ul{list-style:none;display:flex;gap:.7rem;margin:0;padding:0;}
+  nav a{
+    text-decoration:none;
+    font-family:'Mochiy Pop One', sans-serif;
+    font-size:.82rem;
+    color:var(--teal-deep);
+    padding:10px 18px;
+    border-radius:999px;
+    border:3px solid transparent;
+    display:inline-block;
+  }
+  nav a.current{
+    background:var(--teal);
+    color:#fff;
+    border-color:var(--teal-deep);
+    box-shadow:3px 3px 0 var(--teal-deep);
+  }
+  nav a:not(.current):hover{border-color:var(--teal-deep);}
+
+  /* ---------- page title banner ---------- */
+  .page-head{
+    padding:36px 0 20px;
+    position:relative;
+  }
+  .page-head .wrap{
+    display:flex;
+    align-items:center;
+    gap:22px;
+  }
+  .page-head .icon{
+    width:76px;height:76px;
+    flex-shrink:0;
+  }
+  .page-head-badge{
+    display:inline-block;
+    background:var(--yellow);
+    color:var(--teal-deep);
+    font-family:'Mochiy Pop One', sans-serif;
+    font-size:.72rem;
+    padding:6px 14px;
+    border-radius:999px;
+    border:3px solid var(--teal-deep);
+    margin-bottom:10px;
+    transform:rotate(-3deg);
+  }
+  .page-head h1{font-size:clamp(1.6rem, 3vw, 2.1rem);}
+  .page-head p{color:#2c4c48;margin:8px 0 0;max-width:52ch;}
+
+  /* ---------- feed ---------- */
+  .feed{padding:24px 0 90px;}
+  .feed .wrap{
+    max-width:680px;
+  }
+  .entry{
+    background:#fff;
+    border:3px solid var(--teal-deep);
+    border-radius:22px;
+    padding:22px 26px;
+    margin-bottom:22px;
+    display:flex;
+    gap:18px;
+    box-shadow:6px 6px 0 var(--teal);
+    position:relative;
+  }
+  .entry:nth-child(3n+2){box-shadow:6px 6px 0 var(--orange);}
+  .entry:nth-child(3n+3){box-shadow:6px 6px 0 var(--pink);}
+  .entry-body{flex:1;min-width:0;}
+  .entry-meta{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:8px;
+  }
+  .entry-name{
+    font-family:'Mochiy Pop One', sans-serif;
+    font-size:.9rem;
+    color:var(--teal-deep);
+    display:flex;
+    align-items:center;
+    gap:7px;
+  }
+  .entry-name::before{
+    content:"";
+    width:9px;height:9px;
+    border-radius:50%;
+    background:var(--teal);
+    display:inline-block;
+  }
+  .entry:nth-child(3n+2) .entry-name::before{background:var(--orange);}
+  .entry:nth-child(3n+3) .entry-name::before{background:var(--pink);}
+  .entry-date{
+    font-size:.8rem;
+    color:#5a7d78;
+  }
+  .entry-text{
+    margin:0;
+    color:#26433f;
+    font-size:.98rem;
+  }
+
+  .load-more{
+    text-align:center;
+    margin-top:8px;
+  }
+  .load-more span{
+    display:inline-block;
+    font-family:'Mochiy Pop One', sans-serif;
+    font-size:.85rem;
+    color:var(--teal-deep);
+    background:#fff;
+    border:3px solid var(--teal-deep);
+    border-radius:999px;
+    padding:12px 26px;
+    box-shadow:4px 4px 0 var(--teal-deep);
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--teal-deep);
+    color:#e9f4f2;
+    padding:60px 0 36px;
+    border-top-left-radius:40px;
+    border-top-right-radius:40px;
+  }
+  footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;}
+  footer h3{color:#fff;font-size:1.05rem;margin-bottom:16px;}
+  footer p{color:#bfe0dc;font-size:.9rem;}
+  .contact-form{display:flex;flex-direction:column;gap:12px;max-width:380px;}
+  .contact-form input,
+  .contact-form textarea{
+    background:rgba(255,255,255,0.08);
+    border:2px solid rgba(255,255,255,0.35);
+    border-radius:14px;
+    padding:11px 16px;
+    color:#fff;
+    font-family:inherit;
+    font-size:.92rem;
+  }
+  .contact-form textarea{min-height:100px;resize:vertical;}
+  .contact-form ::placeholder{color:#a9c6c2;}
+  .contact-form button{
+    align-self:flex-start;
+    margin-top:4px;
+    background:var(--yellow);
+    color:var(--teal-deep);
+    border:none;
+    padding:12px 28px;
+    font-family:'Mochiy Pop One', sans-serif;
+    font-size:.88rem;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .contact-form button:hover{background:#ffd766;}
+  .foot-notes{border-top:1px solid rgba(255,255,255,0.2);margin-top:44px;padding-top:22px;}
+  .foot-notes p{font-size:.76rem;line-height:1.9;color:#9fc0bc;margin:0 0 8px;}
+  .foot-notes a{color:#bcd6d2;text-decoration:underline;}
+
+  @media (max-width:860px){
+    nav ul{gap:.5rem;flex-wrap:wrap;justify-content:center;}
+    .page-head .wrap{flex-direction:column;text-align:center;}
+    footer .wrap{grid-template-columns:1fr;gap:32px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="dot"></span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="blog.html" class="current">勉強日誌</a></li>
+        <li><a href="column.html">コラム</a></li>
+        <li><a href="about.html">about</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" fill="#d7f0ee" stroke="#045c5c" stroke-width="4"/>
+      <path d="M30,66 C30,40 40,28 55,28 C70,28 76,42 72,54 C82,52 88,60 84,68 C78,76 66,74 60,68 C54,76 34,78 30,66 Z"
+        fill="#008b8b" stroke="#045c5c" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="63" cy="42" r="3.4" fill="#173636"/>
+      <path d="M46,50 Q56,42 66,50 Q60,58 53,58 Q47,58 46,50 Z" fill="#ffc93c" stroke="#045c5c" stroke-width="3"/>
+    </svg>
+    <div>
+      <span class="page-head-badge">STUDY DIARY</span>
+      <h1>勉強日誌</h1>
+      <p>調べたこと・読んだ本のことを、日付と一言だけでゆるく記録しています。</p>
+    </div>
+  </div>
+</section>
+
+<section class="feed">
+  <div class="wrap">
+
+    <article class="entry">
+      <div class="entry-body">
+        <div class="entry-meta">
+          <span class="entry-name"></span>
+          <span class="entry-date">2026年9月13日</span>
+        </div>
+        <p class="entry-text">ティラノサウルスの前脚がなぜあんなに小さいのか調べてみた。獲物を押さえる用だったという説が一番しっくりきた。</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-body">
+        <div class="entry-meta">
+          <span class="entry-name"></span>
+          <span class="entry-date">2026年9月10日</span>
+        </div>
+        <p class="entry-text">「鳥は恐竜の子孫」という話をちゃんと理解したくて、獣脚類のところだけ図鑑を読み返した。羽毛恐竜のイラストが可愛い。</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-body">
+        <div class="entry-meta">
+          <span class="entry-name"></span>
+          <span class="entry-date">2026年9月6日</span>
+        </div>
+        <p class="entry-text">白亜紀末の大量絶滅について。隕石だけじゃなく、その前から環境が不安定だったという説もあるらしい。もう少し調べたい。</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-body">
+        <div class="entry-meta">
+          <span class="entry-name"></span>
+          <span class="entry-date">2026年9月2日</span>
+        </div>
+        <p class="entry-text">竜脚類の首の長さについて。骨格だけでなく気嚢のしくみが軽量化に関わっているという話が面白かった。</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="entry-body">
+        <div class="entry-meta">
+          <span class="entry-name"></span>
+          <span class="entry-date">2026年8月28日</span>
+        </div>
+        <p class="entry-text">サイト作り開始。まずは中生代の三区分(三畳紀・ジュラ紀・白亜紀)をざっくり頭に入れるところから。</p>
+      </div>
+    </article>
+
+    <div class="load-more"><span>もっと読み込む</span></div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>お問い合わせ</h3>
+      <form class="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+        <input type="text" name="name" placeholder="お名前" required>
+        <input type="email" name="email" placeholder="メールアドレス" required>
+        <textarea name="message" placeholder="メッセージ" required></textarea>
+        <button type="submit">送信する</button>
+      </form>
+    </div>
+    <div>
+      <h3>きょうりゅうラボ</h3>
+      <p>恐竜についての個人的な勉強記録サイトです。掲載内容の無断転載・二次配布はご遠慮ください。</p>
+      <p style="margin-top:18px;"><a href="#" style="color:#e9f4f2;">Azalea Creative Room トップへ</a></p>
+    </div>
+  </div>
+  <div class="wrap foot-notes">
+    <p>当サイトのすべてのコンテンツ（文章・イラスト・漫画）は、AIモデルの学習目的での使用を固く禁じます。No part of this site may be used for AI training purposes.</p>
+    <p>© きょうりゅうラボ / Azalea Creative Room</p>
+  </div>
+</footer>
+
+</body>
+</html>
